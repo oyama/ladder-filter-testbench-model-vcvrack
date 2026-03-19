@@ -1,0 +1,3 @@
+[submodule "lib/VCVRack-Fundamental"]
+	path = lib/VCVRack-Fundamental
+	url = https://github.com/VCVRack/Fundamental.git
