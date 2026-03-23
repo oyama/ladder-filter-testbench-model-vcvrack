@@ -276,6 +276,20 @@ inline simd::float_4 exp2_taylor5(const simd::float_4& x) {
         out[i] = std::exp2(x[i]);
     return out;
 }
+
+template <typename T, typename F>
+void stepRK4(T t, T dt, T* state, int len, F f) {
+    std::vector<T> k1(len), k2(len), k3(len), k4(len), tmp(len);
+    f(t,          state,       k1.data());
+    for (int i = 0; i < len; i++) tmp[i] = state[i] + k1[i] * dt / T(2);
+    f(t + dt / 2, tmp.data(),  k2.data());
+    for (int i = 0; i < len; i++) tmp[i] = state[i] + k2[i] * dt / T(2);
+    f(t + dt / 2, tmp.data(),  k3.data());
+    for (int i = 0; i < len; i++) tmp[i] = state[i] + k3[i] * dt;
+    f(t + dt,     tmp.data(),  k4.data());
+    for (int i = 0; i < len; i++)
+        state[i] += dt / T(6) * (k1[i] + T(2)*k2[i] + T(2)*k3[i] + k4[i]);
+}
 }  // namespace dsp
 
 namespace random {
@@ -367,7 +381,16 @@ struct Output {
 
 struct ProcessArgs {
     float sampleTime = 1.0f / 48000.0f;
+    float sampleRate = 48000.0f;
 };
+
+inline float crossfade(float a, float b, float t) {
+    return a + (b - a) * t;
+}
+
+inline simd::float_4 crossfade(const simd::float_4& a, const simd::float_4& b, const simd::float_4& t) {
+    return a + (b - a) * t;
+}
 
 struct Module {
     std::vector<Param> params;

@@ -80,6 +80,7 @@ float resonance_to_param(float resonance_k) {
 LadderFilter::LadderFilter(float sampling_rate)
     : impl_(std::make_unique<Impl>(sampling_rate)) {
     impl_->args.sampleTime = 1.0f / sampling_rate;
+    impl_->args.sampleRate = sampling_rate;
     clear();
     set_cutoff(1000.0f);
     set_resonance(0.0f);
