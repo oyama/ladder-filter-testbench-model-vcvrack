@@ -5,7 +5,7 @@
 
 #include <memory>
 
-namespace vcvrack {
+namespace vcvrack_model {
 
 class LadderFilter {
 public:
@@ -27,4 +27,4 @@ private:
     std::unique_ptr<Impl> impl_;
 };
 
-}  // namespace vcvrack
+}  // namespace vcvrack_model

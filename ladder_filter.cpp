@@ -12,7 +12,7 @@
 
 Plugin* pluginInstance = nullptr;
 
-namespace vcvrack {
+namespace vcvrack_model {
 
 struct LadderFilter::Impl {
     explicit Impl(float sr) : sampling_rate(sr) {
@@ -113,4 +113,4 @@ float LadderFilter::process(float x) {
     return impl_->module.outputs[VCF::LPF_OUTPUT].getVoltage() * kVcvrackOutputGain;
 }
 
-}  // namespace vcvrack
+}  // namespace vcvrack_model

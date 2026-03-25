@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (c) 2026 Hiroyuki OYAMA
 
+testbench_set_model_namespace(vcvrack_model)
+
 add_library(vcvrack_model STATIC
     ladder_filter.cpp
 )
