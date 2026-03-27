@@ -8,7 +8,7 @@
 namespace vcvrack_model {
 
 class LadderFilter {
-public:
+   public:
     explicit LadderFilter(float sampling_rate);
     ~LadderFilter();
 
@@ -22,7 +22,7 @@ public:
     void set_resonance(float resonance_k);
     float process(float x);
 
-private:
+   private:
     struct Impl;
     std::unique_ptr<Impl> impl_;
 };

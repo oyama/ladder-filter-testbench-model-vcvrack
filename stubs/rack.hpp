@@ -24,12 +24,8 @@ struct NVGcolor {
 };
 
 inline NVGcolor nvgRGB(int r, int g, int b) {
-    return NVGcolor{
-        static_cast<unsigned char>(r),
-        static_cast<unsigned char>(g),
-        static_cast<unsigned char>(b),
-        255
-    };
+    return NVGcolor{static_cast<unsigned char>(r), static_cast<unsigned char>(g),
+                    static_cast<unsigned char>(b), 255};
 }
 
 inline constexpr int NVG_ALIGN_RIGHT = 0;
@@ -280,15 +276,18 @@ inline simd::float_4 exp2_taylor5(const simd::float_4& x) {
 template <typename T, typename F>
 void stepRK4(T t, T dt, T* state, int len, F f) {
     std::vector<T> k1(len), k2(len), k3(len), k4(len), tmp(len);
-    f(t,          state,       k1.data());
-    for (int i = 0; i < len; i++) tmp[i] = state[i] + k1[i] * dt / T(2);
-    f(t + dt / 2, tmp.data(),  k2.data());
-    for (int i = 0; i < len; i++) tmp[i] = state[i] + k2[i] * dt / T(2);
-    f(t + dt / 2, tmp.data(),  k3.data());
-    for (int i = 0; i < len; i++) tmp[i] = state[i] + k3[i] * dt;
-    f(t + dt,     tmp.data(),  k4.data());
+    f(t, state, k1.data());
     for (int i = 0; i < len; i++)
-        state[i] += dt / T(6) * (k1[i] + T(2)*k2[i] + T(2)*k3[i] + k4[i]);
+        tmp[i] = state[i] + k1[i] * dt / T(2);
+    f(t + dt / 2, tmp.data(), k2.data());
+    for (int i = 0; i < len; i++)
+        tmp[i] = state[i] + k2[i] * dt / T(2);
+    f(t + dt / 2, tmp.data(), k3.data());
+    for (int i = 0; i < len; i++)
+        tmp[i] = state[i] + k3[i] * dt;
+    f(t + dt, tmp.data(), k4.data());
+    for (int i = 0; i < len; i++)
+        state[i] += dt / T(6) * (k1[i] + T(2) * k2[i] + T(2) * k3[i] + k4[i]);
 }
 }  // namespace dsp
 
@@ -388,7 +387,8 @@ inline float crossfade(float a, float b, float t) {
     return a + (b - a) * t;
 }
 
-inline simd::float_4 crossfade(const simd::float_4& a, const simd::float_4& b, const simd::float_4& t) {
+inline simd::float_4 crossfade(const simd::float_4& a, const simd::float_4& b,
+                               const simd::float_4& t) {
     return a + (b - a) * t;
 }
 
@@ -408,15 +408,8 @@ struct Module {
         outputs.resize(static_cast<std::size_t>(num_outputs));
     }
 
-    void configParam(int param_id,
-                     float,
-                     float,
-                     float default_value,
-                     const char*,
-                     const char* = "",
-                     float = 0.0f,
-                     float = 0.0f,
-                     float = 0.0f) {
+    void configParam(int param_id, float, float, float default_value, const char*, const char* = "",
+                     float = 0.0f, float = 0.0f, float = 0.0f) {
         params[static_cast<std::size_t>(param_id)].setValue(default_value);
     }
 

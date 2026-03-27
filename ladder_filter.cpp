@@ -31,7 +31,7 @@ struct LadderFilter::Impl {
 namespace {
 
 // BJT thermal voltage — identical to SPICE reference (.param VT=0.026)
-constexpr float kVT    = 0.026f;
+constexpr float kVT = 0.026f;
 constexpr float kTwoVT = 2.0f * kVT;  // 0.052 V
 // VCV Rack VCF is designed for ±5 V signals (it divides input by 5 V
 // internally and multiplies output by 5 V).  The testbench operates in the
@@ -39,8 +39,8 @@ constexpr float kTwoVT = 2.0f * kVT;  // 0.052 V
 // Scale testbench voltages into VCV Rack's domain so that the softclip
 // saturator operates at the same normalised drive level as the SPICE BJT:
 //   2*VT  ↔  ±5 V   →   gain = 5 / (2*VT) ≈ 96.15
-constexpr float kVcvrackInputGain  = 5.0f / kTwoVT;   // ≈ 96.15
-constexpr float kVcvrackOutputGain = kTwoVT / 5.0f;   // ≈ 0.0104
+constexpr float kVcvrackInputGain = 5.0f / kTwoVT;   // ≈ 96.15
+constexpr float kVcvrackOutputGain = kTwoVT / 5.0f;  // ≈ 0.0104
 //
 // NOTE — ADAA1 phase delay:
 // Each of the 5 SoftclipADAA1 elements introduces a T/2 group delay
@@ -77,8 +77,7 @@ float resonance_to_param(float resonance_k) {
 
 }  // namespace
 
-LadderFilter::LadderFilter(float sampling_rate)
-    : impl_(std::make_unique<Impl>(sampling_rate)) {
+LadderFilter::LadderFilter(float sampling_rate) : impl_(std::make_unique<Impl>(sampling_rate)) {
     impl_->args.sampleTime = 1.0f / sampling_rate;
     impl_->args.sampleRate = sampling_rate;
     clear();
