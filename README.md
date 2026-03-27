@@ -39,7 +39,7 @@ Then add or uncomment the corresponding model registration in the main
 repository's top-level `CMakeLists.txt`:
 
 ```cmake
-testbench_register_model(vcvrack TARGET vcvrack_model)
+testbench_register_model(vcvrack)
 ```
 
 Finally, re-run CMake in the main repository.
